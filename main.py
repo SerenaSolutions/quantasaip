@@ -7,6 +7,7 @@ from typing import Optional
 from passlib.context import CryptContext
 from jose import JWTError, jwt
 from datetime import datetime, timedelta
+import os
 
 app = FastAPI()
 
@@ -139,7 +140,7 @@ async def create_lead(lead: Lead):
 
 # --- Gemini Integration (Protected Endpoint) ---
 # IMPORTANT: Replace with your actual Google Gemini API Key
-GEMINI_API_KEY = "AIzaSyAwff3Z8aWOtR_L1mVIO484W3tkskiysxM" # THIS KEY IS EXPOSED IN THE FRONTEND, MOVE TO ENV VARS IN PRODUCTION
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")  # credencial vem do ambiente, nunca do codigo
 
 @app.post("/chat", tags=["Chatbot"])
 async def chat_with_gemini(message: dict, current_user: UserPublic = Depends(get_current_user)):
