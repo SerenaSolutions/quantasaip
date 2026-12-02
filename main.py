@@ -12,7 +12,9 @@ import os
 app = FastAPI()
 
 # --- MongoDB Configuration ---
-MONGO_DETAILS = "mongodb+srv://deptseguranca:6865590ff460205a525b364e@cluster0.mbwqpuc.mongodb.net/?retryWrites=true&w=majority"
+# Credencial removida do repositorio publico em 02/12/2026 (guarda de privacidade).
+# Configure MONGO_URI no ambiente. A credencial antiga precisa ser rotacionada.
+MONGO_DETAILS = os.getenv("MONGO_URI", "")
 
 client = MongoClient(MONGO_DETAILS)
 
